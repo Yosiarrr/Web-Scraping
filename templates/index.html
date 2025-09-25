@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scraper Berita Ekonomi Lampung</title>
+        
+  <!-- CSS Flask & lokal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Partikel dekoratif -->
+  <div class="particles">
+    <div class="particle" style="left:5%;"></div>
+    <div class="particle" style="left:20%;"></div>
+    <div class="particle" style="left:40%;"></div>
+    <div class="particle" style="left:60%;"></div>
+    <div class="particle" style="left:80%;"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img class="logo" src="{{ url_for('static', filename='img/logo-bps1.png') }}" alt="Logo BPS" />
+      <p class="instansi">Badan Pusat Statistik<br>Provinsi Lampung</p>
+    </div>
+    <h1 class="Judul">Scraper Berita Ekonomi Lampung</h1>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="layout-container">
+
+    <!-- FORM INPUT -->
+    <div class="form-container">
+      <div class="form-shadow"></div>
+      <form method="POST" action="/hasil">
+        <label for="tgl-mulai"><i class="fa-solid fa-calendar-days"></i> Tanggal Mulai:</label>
+        <div class="input-group">
+          <input type="date" id="tgl-mulai" name="start_date" required />
+        </div>
+
+        <label for="tgl-akhir"><i class="fa-solid fa-calendar-check"></i> Tanggal Akhir:</label>
+        <div class="input-group">
+          <input type="date" id="tgl-akhir" name="end_date" required />
+        </div>
+
+        <label for="max-artikel"><i class="fa-solid fa-file-alt"></i> Maksimal Artikel per Portal:</label>
+        <div class="input-group">
+          <input type="number" id="max-artikel" name="max_articles" min="1" required />
+        </div>
+
+        <button type="submit">Scrape dan Klasifikasi</button>
+      </form>
+    </div>
+
+    <!-- HASIL SCRAPING -->
+    {% if hasil_all %}
+      <section class="hasil">
+        <h2>📌 Hasil Semua Portal</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th><th>Tanggal</th><th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in hasil_all %}
+              <tr>
+                <td>{{ row.judul }}</td>
+                <td>{{ row.tanggal }}</td>
+                <td><a href="{{ row.link }}" target="_blank">🔗 Lihat</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <br>
+        <a href="{{ url_for('download_excel_all') }}">
+          <button>⬇️ Download Semua Portal (Excel)</button>
+        </a>
+      </section>
+    {% endif %}
+
+    {% if hasil_ekonomi %}
+      <section class="hasil">
+        <h2>💰 Hasil Berita Ekonomi</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Judul</th><th>Tanggal</th><th>Link</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in hasil_ekonomi %}
+              <tr>
+                <td>{{ row.judul }}</td>
+                <td>{{ row.tanggal }}</td>
+                <td><a href="{{ row.link }}" target="_blank">🔗 Lihat</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        <br>
+        <a href="{{ url_for('download_excel_ekonomi') }}">
+          <button>⬇️ Download Berita Ekonomi (Excel)</button>
+        </a>
+      </section>
+    {% endif %}
+
+  </main>
+
+</body>
+</html>
